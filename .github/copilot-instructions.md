@@ -8,6 +8,30 @@ Do not install new libraries unless expressly asked to do so by the user
 
 All code should be in typescript
 
+# Testing
+
+All testing is done using Rest Client by Mao. For evert API created or updated, ensure a .http file exists that tests the functionality.
+Example .http file:
+```
+@baseUrl = http://localhost:3074
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@jwt = eyJhbG...LI8iI
+
+### Get dashboard data for the current authenticated user
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{jwt}}
+X-Tenant-ID: {{tenantId}}
+Accept: application/json
+
+
+### PRODUCTION
+GET {{prodUrl}}/dashboard
+Authorization: Bearer {{jwt}}
+X-Tenant-ID: {{tenantId}}
+Accept: application/json
+```
+
 # Code Style
 
 Use camelCase for variable and function names.

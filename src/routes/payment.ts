@@ -44,7 +44,7 @@ function getCallerHostname(req: Request): string {
 }
 
 function getPaymentsApiBaseUrl(): string {
-  return process.env.MAGICSTACK_PAYMENT_API || process.env.PAYMENT_API || process.env.PAYMENT_API_URL || '';
+  return process.env.MAGICSTACK_PAYMENTS_API || process.env.PAYMENT_API || process.env.PAYMENT_API_URL || '';
 }
 
 function getPaymentsApiKey(): string {
