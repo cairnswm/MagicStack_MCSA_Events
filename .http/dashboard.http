@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@clubId = 1
+@jwt = ******
+
+### Get dashboard data for the current club
+GET {{baseUrl}}/dashboard
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### PRODUCTION
+GET {{prodUrl}}/dashboard
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json

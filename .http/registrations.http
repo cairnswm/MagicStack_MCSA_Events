@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@clubId = 1
+@jwt = ******
+@registrationId = 1
+
+### Get a specific registration (full details)
+GET {{baseUrl}}/registration/{{registrationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Update vehicle details on a registration
+PUT {{baseUrl}}/registration/{{registrationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "vehicle_registration": "CA 999-111",
+  "vehicle_description": "Silver Ford Ranger"
+}
+
+
+### Cancel a registration
+POST {{baseUrl}}/registration/{{registrationId}}/cancel
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "reason": "Unable to attend due to illness"
+}
+
+
+### PRODUCTION - Get registration
+GET {{prodUrl}}/registration/{{registrationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json

@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@jwt = ******
+@eventToken = 1
+
+### Get public event registration page
+GET {{baseUrl}}/public/event/{{eventToken}}
+Accept: application/json
+
+
+### Register for an event (free, single attendee)
+POST {{baseUrl}}/public/event/{{eventToken}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "booking_name": "Jane Smith",
+  "booking_email": "jane.smith@example.com",
+  "booking_mobile": "+27821234567",
+  "attendees": [
+    {
+      "first_name": "Jane",
+      "surname": "Smith",
+      "email": "jane.smith@example.com",
+      "mobile": "+27821234567",
+      "membership_number": "MEM-001",
+      "is_minor": false
+    }
+  ],
+  "accepted_indemnity_ids": [1, 2]
+}
+
+
+### Register for an event (multiple attendees, with vehicle)
+POST {{baseUrl}}/public/event/{{eventToken}}/register
+Content-Type: application/json
+Accept: application/json
+
+{
+  "booking_name": "John Doe",
+  "booking_email": "john.doe@example.com",
+  "booking_mobile": "+27831234567",
+  "vehicle_registration": "CA 123-456",
+  "vehicle_description": "White Toyota Hilux",
+  "attendees": [
+    {
+      "first_name": "John",
+      "surname": "Doe",
+      "email": "john.doe@example.com",
+      "mobile": "+27831234567",
+      "is_minor": false
+    },
+    {
+      "first_name": "Mary",
+      "surname": "Doe",
+      "email": "mary.doe@example.com",
+      "mobile": "+27841234567",
+      "membership_number": "MEM-002",
+      "is_minor": false
+    }
+  ],
+  "accepted_indemnity_ids": [1]
+}
+
+
+### PRODUCTION - Get public event
+GET {{prodUrl}}/public/event/{{eventToken}}
+Accept: application/json
