@@ -1,0 +1,88 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@clubId = 1
+@jwt = ******
+@locationId = 1
+
+### List all locations for a club
+GET {{baseUrl}}/locations
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Create a new location
+POST {{baseUrl}}/locations
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Table Mountain - Platteklip Gorge",
+  "description": "Popular hiking trail on the front face of Table Mountain.",
+  "directions": "Take the N1 towards the City Bowl, exit at De Waal Drive and follow signs to Table Mountain.",
+  "latitude": -33.9628,
+  "longitude": 18.4098,
+  "parking_type": "Paid",
+  "parking_notes": "Pay-and-display parking available at the lower cable car station. R50 per day.",
+  "vehicle_required": false,
+  "images": [
+    { "image_code": "img-table-mountain-entrance", "display_order": 1 }
+  ],
+  "indemnities": [
+    { "indemnity_id": 1 }
+  ]
+}
+
+
+### Get a specific location (full details)
+GET {{baseUrl}}/location/{{locationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Update a location
+PUT {{baseUrl}}/location/{{locationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Table Mountain - Platteklip Gorge (Updated)",
+  "description": "Popular hiking trail on the front face of Table Mountain.",
+  "directions": "Follow signs from the N2 to Table Mountain National Park.",
+  "latitude": -33.9628,
+  "longitude": 18.4098,
+  "parking_type": "Paid",
+  "parking_notes": "Updated: R60 per day from January 2025.",
+  "vehicle_required": false,
+  "images": [],
+  "indemnities": [
+    { "indemnity_id": 1 },
+    { "indemnity_id": 2 }
+  ]
+}
+
+
+### Delete a location (only if no active events)
+DELETE {{baseUrl}}/location/{{locationId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### PRODUCTION - List locations
+GET {{prodUrl}}/locations
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json

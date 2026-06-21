@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@clubId = 1
+@jwt = ******
+@fromDate = 2025-01-01
+@toDate = 2025-12-31
+
+### Event performance and attendance statistics
+GET {{baseUrl}}/reports/events?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Registration and attendance report
+GET {{baseUrl}}/reports/registrations?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Payment and revenue report
+GET {{baseUrl}}/reports/payments?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Leader participation and ratings report
+GET {{baseUrl}}/reports/leaders?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Location utilization and ratings report
+GET {{baseUrl}}/reports/locations?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### PRODUCTION - Event report
+GET {{prodUrl}}/reports/events?from_date={{fromDate}}&to_date={{toDate}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json

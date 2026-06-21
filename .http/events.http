@@ -1,0 +1,172 @@
+@baseUrl = http://localhost:3097
+@prodUrl = https://estatezcase.magicrunez.com
+@tenantId = 961de63f-6b3a-11f1-8237-00505661e513
+@clubId = 1
+@jwt = ******
+@eventId = 1
+
+### List all events
+GET {{baseUrl}}/events
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### List events filtered by status and date range
+GET {{baseUrl}}/events?status=Published&from_date=2025-01-01&to_date=2025-12-31
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Create a new event
+POST {{baseUrl}}/events
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Weekend Hike - Table Mountain",
+  "summary": "A scenic hike up Table Mountain via Platteklip Gorge.",
+  "description": "Join us for an invigorating hike up Table Mountain. Suitable for all fitness levels.",
+  "meeting_instructions": "Meet at the lower cable car parking lot at 07:00.",
+  "location_id": 1,
+  "status": "Draft",
+  "visibility": "Public",
+  "start_at": "2025-08-15T07:00:00",
+  "end_at": "2025-08-15T13:00:00",
+  "capacity": 30,
+  "member_fee": 0,
+  "guest_fee": 50,
+  "whatsapp_link": "https://chat.whatsapp.com/example",
+  "leaders": [
+    { "user_id": 2 }
+  ],
+  "images": [
+    { "image_code": "img-table-mountain-banner", "display_order": 1 }
+  ],
+  "indemnities": [
+    { "indemnity_id": 1 }
+  ]
+}
+
+
+### Get a specific event (full details)
+GET {{baseUrl}}/event/{{eventId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Update an event
+PUT {{baseUrl}}/event/{{eventId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Weekend Hike - Table Mountain (Updated)",
+  "summary": "A scenic hike up Table Mountain via Platteklip Gorge.",
+  "description": "Updated description with more details.",
+  "meeting_instructions": "Meet at the lower cable car parking lot at 07:30.",
+  "location_id": 1,
+  "status": "Draft",
+  "visibility": "Public",
+  "start_at": "2025-08-15T07:30:00",
+  "end_at": "2025-08-15T13:00:00",
+  "capacity": 25,
+  "member_fee": 0,
+  "guest_fee": 50,
+  "leaders": [
+    { "user_id": 2 },
+    { "user_id": 3 }
+  ],
+  "images": [],
+  "indemnities": [
+    { "indemnity_id": 1 }
+  ]
+}
+
+
+### Publish an event
+POST {{baseUrl}}/event/{{eventId}}/publish
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Close an event (stop registrations)
+POST {{baseUrl}}/event/{{eventId}}/close
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Complete an event
+POST {{baseUrl}}/event/{{eventId}}/complete
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Cancel an event
+POST {{baseUrl}}/event/{{eventId}}/cancel
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "reason": "Insufficient registrations"
+}
+
+
+### Submit a rating for a completed event
+POST {{baseUrl}}/event/{{eventId}}/rating
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "registration_id": 1,
+  "event_rating": 5,
+  "leader_rating": 4,
+  "location_rating": 5,
+  "comments": "Fantastic hike, well organised!"
+}
+
+
+### Generate an attendance register PDF
+POST {{baseUrl}}/event/{{eventId}}/attendance-register
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### Delete an event (only if no active registrations)
+DELETE {{baseUrl}}/event/{{eventId}}
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
+
+
+### PRODUCTION - List events
+GET {{prodUrl}}/events
+Authorization: ******
+X-Tenant-ID: {{tenantId}}
+X-Club-Id: {{clubId}}
+Accept: application/json
