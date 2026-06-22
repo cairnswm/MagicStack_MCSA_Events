@@ -74,7 +74,7 @@ router.post('/events', async (req: Request, res: Response) => {
       const id = (result as any).insertId;
 
       for (const l of leaders as any[]) {
-        await conn.query('INSERT IGNORE INTO event_leader (event_id, user_id, created_at) VALUES (?, ?, NOW())', [id, l.user_id]);
+        await conn.query('INSERT IGNORE INTO event_user (event_id, user_id, created_at) VALUES (?, ?, NOW())', [id, l.user_id]);
       }
       for (const img of images as any[]) {
         await conn.query('INSERT INTO event_image (event_id, image_code, display_order, created_at) VALUES (?, ?, ?, NOW())', [id, img.image_code, img.display_order || 0]);
@@ -113,7 +113,7 @@ router.get('/event/:id', async (req: Request, res: Response) => {
       if (!(events as any[]).length) return null;
       const event = (events as any[])[0];
 
-      const [leaders] = await conn.query('SELECT * FROM event_leader WHERE event_id = ?', [eventId]);
+      const [leaders] = await conn.query('SELECT * FROM event_user WHERE event_id = ?', [eventId]);
       const [images] = await conn.query('SELECT * FROM event_image WHERE event_id = ? ORDER BY display_order', [eventId]);
       const [indemnities] = await conn.query(
         `SELECT i.id, i.name, i.description, i.file_code, i.version
@@ -200,9 +200,9 @@ router.put('/event/:id', async (req: Request, res: Response) => {
           end_at || null, capacity || null, member_fee || 0, guest_fee || 0, eventId]
       );
 
-      await conn.query('DELETE FROM event_leader WHERE event_id = ?', [eventId]);
+      await conn.query('DELETE FROM event_user WHERE event_id = ?', [eventId]);
       for (const l of leaders as any[]) {
-        await conn.query('INSERT IGNORE INTO event_leader (event_id, user_id, created_at) VALUES (?, ?, NOW())', [eventId, l.user_id]);
+        await conn.query('INSERT IGNORE INTO event_user (event_id, user_id, created_at) VALUES (?, ?, NOW())', [eventId, l.user_id]);
       }
 
       await conn.query('DELETE FROM event_image WHERE event_id = ?', [eventId]);
@@ -246,7 +246,7 @@ router.delete('/event/:id', async (req: Request, res: Response) => {
         throw new Error('Cannot delete event with active registrations. Cancel the event instead.');
       }
 
-      await conn.query('DELETE FROM event_leader WHERE event_id = ?', [eventId]);
+      await conn.query('DELETE FROM event_user WHERE event_id = ?', [eventId]);
       await conn.query('DELETE FROM event_image WHERE event_id = ?', [eventId]);
       await conn.query('DELETE FROM event_indemnity WHERE event_id = ?', [eventId]);
       await conn.query('DELETE FROM event WHERE id = ?', [eventId]);

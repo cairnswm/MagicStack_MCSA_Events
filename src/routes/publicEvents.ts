@@ -20,7 +20,7 @@ router.get('/public/event/:token', async (req: Request, res: Response) => {
       const event = (events as any[])[0];
 
       const [leaders] = await conn.query(
-        'SELECT user_id FROM event_leader WHERE event_id = ?',
+        'SELECT user_id FROM event_user WHERE event_id = ?',
         [event.id]
       );
 

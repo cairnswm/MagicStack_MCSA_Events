@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3097
+@baseUrl = http://localhost:3073
 @prodUrl = https://estatezcase.magicrunez.com
 @tenantId = 961de63f-6b3a-11f1-8237-00505661e513
 @jwt = ******

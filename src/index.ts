@@ -15,6 +15,7 @@ import eventActionsRouter from './routes/eventActions';
 import locationsRouter from './routes/locations';
 import registrationsRouter from './routes/registrations';
 import reportsRouter from './routes/reports';
+import userClubsRouter from './routes/userClubs';
 
 const app = express();
 const PORT = process.env.PORT || 3097;
@@ -79,6 +80,7 @@ app.use(BASE_PATH || '/', eventActionsRouter);
 app.use(BASE_PATH || '/', locationsRouter);
 app.use(BASE_PATH || '/', registrationsRouter);
 app.use(BASE_PATH || '/', reportsRouter);
+app.use(BASE_PATH || '/', userClubsRouter);
 
 app.use(BASE_PATH || '/', docsRouter);
 app.use(`${BASE_PATH}/docs`, docsRouter);

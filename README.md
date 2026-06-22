@@ -50,7 +50,7 @@ The schema in `.github/database.sql` defines the backend domain entities and rel
 - Tenant/club and membership: `club`, `club_user`
 - Locations and media: `location`, `location_image`
 - Indemnities: `indemnity`, `location_indemnity`, `event_indemnity`, `registration_indemnity`
-- Events and leadership: `event`, `event_image`, `event_leader`
+- Events and leadership: `event`, `event_image`, `event_user`
 - Registrations and attendees: `registration`, `registration_attendee`
 - Post-event quality and attendance artifacts: `event_rating`, `attendance_register`
 - Platform traceability: `audit_log`

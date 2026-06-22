@@ -113,7 +113,7 @@ router.get('/reports/leaders', async (req: Request, res: Response) => {
         `SELECT el.user_id, COUNT(DISTINCT el.event_id) as event_count,
           COALESCE(SUM(r.attendee_count), 0) as total_attendees,
           COALESCE(AVG(er.leader_rating), 0) as avg_leader_rating
-         FROM event_leader el
+         FROM event_user el
          JOIN event e ON e.id = el.event_id AND e.club_id = ? AND e.start_at >= ? AND e.start_at <= ?
          LEFT JOIN registration r ON r.event_id = e.id AND r.status = 'Confirmed'
          LEFT JOIN event_rating er ON er.event_id = e.id

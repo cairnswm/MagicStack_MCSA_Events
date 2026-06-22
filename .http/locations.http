@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3097
+@baseUrl = http://localhost:3073
 @prodUrl = https://estatezcase.magicrunez.com
 @tenantId = 961de63f-6b3a-11f1-8237-00505661e513
 @clubId = 1
@@ -7,7 +7,7 @@
 
 ### List all locations for a club
 GET {{baseUrl}}/locations
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Accept: application/json
@@ -15,7 +15,7 @@ Accept: application/json
 
 ### Create a new location
 POST {{baseUrl}}/locations
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Content-Type: application/json
@@ -41,7 +41,7 @@ Accept: application/json
 
 ### Get a specific location (full details)
 GET {{baseUrl}}/location/{{locationId}}
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Accept: application/json
@@ -49,7 +49,7 @@ Accept: application/json
 
 ### Update a location
 PUT {{baseUrl}}/location/{{locationId}}
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Content-Type: application/json
@@ -74,7 +74,7 @@ Accept: application/json
 
 ### Delete a location (only if no active events)
 DELETE {{baseUrl}}/location/{{locationId}}
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Accept: application/json
@@ -82,7 +82,7 @@ Accept: application/json
 
 ### PRODUCTION - List locations
 GET {{prodUrl}}/locations
-Authorization: ******
+Authorization: bearer {{jwt}}
 X-Tenant-ID: {{tenantId}}
 X-Club-Id: {{clubId}}
 Accept: application/json
